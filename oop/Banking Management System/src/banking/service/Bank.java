@@ -22,6 +22,19 @@ public class Bank {
     // Collection of transactions
     private final List<Transaction> transactions;
 
+    // Register a new customer
+    public Customer registerCustomer(String name, String email) {
+
+        // Create customer object
+        Customer customer = new Customer(name, email);
+
+        // Store customer using their ID as the key
+        customers.put(customer.getCustomerId(), customer);
+
+        // Return registered customer
+        return customer;
+    }
+
 
     // Constructor
     public Bank() {
