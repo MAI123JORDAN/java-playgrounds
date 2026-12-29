@@ -33,6 +33,12 @@ public final class CheckingAccount extends Account {
         this.overdraftLimit = overdraftLimit;
     }
 
+    // Getter for overdraft limit
+    public BigDecimal getOverdraftLimit() {
+        return overdraftLimit;
+    }
+
+
 
     // Minimum allowed balance
     @Override
