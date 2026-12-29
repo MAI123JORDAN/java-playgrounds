@@ -1,5 +1,8 @@
 package banking.service;
 
+import banking.enums.TransactionType;
+
+import banking.exception.AccountNotFoundException;
 import banking.exception.CustomerNotFoundException;
 
 import banking.model.Customer;
@@ -48,31 +51,17 @@ public class Bank {
             BigDecimal rate
     ) {
         // 1. Find the customer
-        Customer customer = customers.get(customerId);
+        Customer customer = getCustomerOrThrow(customerId);
 
-        // 2. Verify the customer exists
-        if (customer == null) {
-
-            throw new CustomerNotFoundException(
-                    "Customer with ID " + customerId + " does not exist."
-            );
-        }
-
-        // 3. Create new SavingsAccount
+        // 2. Create new SavingsAccount
         Account account = new SavingsAccount(
                 customerId,
                 opening,
                 rate
         );
 
-        // 4. Store the account in the accounts collection
-        accounts.put(account.getAccountId(), account);
-
-        // 5. Update the customer account ID list
-        customer.addAccountId(account.getAccountId());
-
-        // 6. Return the newly created account
-        return account;
+        // 3. Store the account and update customer's account ID list
+        return saveAccount(customer, account);
     }
 
     // Open a new checking Account
@@ -82,30 +71,84 @@ public class Bank {
             BigDecimal overdraft
     ){
         // 1. Find the customer
-        Customer customer = customers.get(customerId);
+        Customer customer = getCustomerOrThrow(customerId);
 
-        // 2. Verify that the customer exists
-        if (customer == null) {
-
-            throw new CustomerNotFoundException(
-                    "Customer with ID : " + customerId + " does not exist."
-            );
-        }
-
-        // 3. Create a new CheckingAccount
+        // 2. Create a new CheckingAccount
         Account account = new CheckingAccount(
                 customerId,
                 opening,
                 overdraft
         );
 
-        // 4. Store the account
+        // 3. Store the account and update customer's account ID list
+        return saveAccount(customer, account);
+    }
+
+
+    // Deposit money into an account
+    public void deposit(int accountId, BigDecimal amount) {
+
+        // 1. Find the account
+        Account account = getAccountOrThrow(accountId);
+
+        // 2. Perform the deposit
+        account.deposit(amount);
+
+        // 3. Create a transaction record
+        Transaction transaction = new Transaction(
+                accountId,
+                TransactionType.DEPOSIT,
+                amount,
+                "Cash deposit"
+        );
+
+        // 4. Store the transaction
+        transactions.add(transaction);
+
+    }
+
+
+    // Find a customer or throw an exception if they don't exist
+    private Customer getCustomerOrThrow(int customerId) {
+
+        Customer customer = customers.get(customerId);
+
+        if (customer == null) {
+
+            throw new CustomerNotFoundException(
+                    "Customer with ID " + customerId + " does not exist."
+            );
+        }
+
+        return customer;
+    }
+
+
+    // Find an account or throw an exception if it doesn't exist
+    private Account getAccountOrThrow(int accountId) {
+
+        Account account = accounts.get(accountId);
+
+        if (account == null) {
+
+            throw new AccountNotFoundException(
+                    "Account with ID " + accountId + " does not exist."
+            );
+        }
+
+        return account;
+    }
+
+
+    // Store an account and update the customer's account ID list
+    private Account saveAccount(Customer customer, Account account) {
+
+        // Store the account
         accounts.put(account.getAccountId(), account);
 
-        // 5. Update customer's account ID list
+        // Update customer's account ID list
         customer.addAccountId(account.getAccountId());
 
-        // 6. Return the account
         return account;
     }
 

@@ -1,6 +1,7 @@
 package banking.app;
 
 import banking.exception.CustomerNotFoundException;
+import banking.exception.AccountNotFoundException;
 
 import banking.model.Account;
 import banking.model.Customer;
@@ -45,7 +46,7 @@ public class Main {
                 new BigDecimal("0.08")
         );
 
-        // 2.1 Openining checking account for gracia and raina
+        // 2.1 Opening checking account for gracia and raina
         Account checking1 = bank.openCheckingAccount(
                 customer3.getCustomerId(),
                 new BigDecimal("50000"),
@@ -97,7 +98,54 @@ public class Main {
             System.out.println("Account opening failed!");
             System.out.println(e.getMessage());
         }
+
+
+        // 5. Test Deposit Transaction
+
+        // 5.1 Deposit into a Savings Account
+        System.out.println("\n===== SAVINGS ACCOUNT DEPOSIT TEST =====");
+
+        BigDecimal savingsDeposit = new BigDecimal("15000");
+
+        System.out.println("Account ID: " + savings1.getAccountId());
+        System.out.println("Balance Before Deposit: " + savings1.getBalance());
+        System.out.println("Deposit Amount: " + savingsDeposit);
+
+        bank.deposit(savings1.getAccountId(), savingsDeposit);
+
+        System.out.println("Balance After Deposit: " + savings1.getBalance());
+        System.out.println("Deposit Successful!");
+
+
+        // 5.2 Deposit into a Checking Account
+        System.out.println("\n===== CHECKING ACCOUNT DEPOSIT TEST =====");
+
+        BigDecimal checkingDeposit = new BigDecimal("25000");
+
+        System.out.println("Account ID: " + checking1.getAccountId());
+        System.out.println("Balance Before Deposit: " + checking1.getBalance());
+        System.out.println("Deposit Amount: " + checkingDeposit);
+
+        bank.deposit(checking1.getAccountId(), checkingDeposit);
+
+        System.out.println("Balance After Deposit: " + checking1.getBalance());
+        System.out.println("Deposit Successful!");
+
+
+        // 6. Test Invalid Account Exception
+        try {
+            bank.deposit(
+                    999,
+                    new BigDecimal("10000")
+            );
+        } catch (AccountNotFoundException e) {
+            System.out.println("\n===== INVALID ACCOUNT DEPOSIT TEST =====");
+            System.out.println("Deposit failed!");
+            System.out.println(e.getMessage());
+        }
+
     }
+
 
     private static void displayAccountInfo(Customer customer, Account account) {
         System.out.println("\n===== " + account.getAccountType() + " ACCOUNT OPENED =====");
