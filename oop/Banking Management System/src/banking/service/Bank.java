@@ -1,14 +1,19 @@
 package banking.service;
 
+import banking.exception.CustomerNotFoundException;
+
 import banking.model.Customer;
 import banking.model.Account;
 import banking.model.Transaction;
+import banking.model.SavingsAccount;
 
 import java.util.Map;
 import java.util.HashMap;
 
 import java.util.List;
 import java.util.ArrayList;
+
+import java.math.BigDecimal;
 
 
 public class Bank {
@@ -33,6 +38,40 @@ public class Bank {
 
         // Return registered customer
         return customer;
+    }
+
+    // Open a new savings account
+    public Account openSavingsAccount (
+            int customerId,
+            BigDecimal opening,
+            BigDecimal rate
+    ) {
+        // 1. Find the customer
+        Customer customer = customers.get(customerId);
+
+        // 2. Verify the customer exists
+        if (customer == null) {
+
+            throw new CustomerNotFoundException(
+                    "Customer with ID " + customerId + " does not exist."
+            );
+        }
+
+        // 3. Create new SavingsAccount
+        Account account = new SavingsAccount(
+                customerId,
+                opening,
+                rate
+        );
+
+        // 4. Store the account in the accounts collection
+        accounts.put(account.getAccountId(), account);
+
+        // 5. Update the customer account ID list
+        customer.addAccountId(account.getAccountId());
+
+        // 6. Return the newly created account
+        return account;
     }
 
 

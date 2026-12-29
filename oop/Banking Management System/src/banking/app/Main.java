@@ -1,7 +1,12 @@
 package banking.app;
 
 import banking.model.Customer;
+import banking.model.Account;
 import banking.service.Bank;
+
+import banking.exception.CustomerNotFoundException;
+
+import java.math.BigDecimal;
 
 
 public class Main {
@@ -12,70 +17,120 @@ public class Main {
         Bank bank = new Bank();
 
 
-        // Register first customer
-        Customer customer1 = bank.registerCustomer(
-                "John Smith",
-                "john@gmail.com"
+        // Register a customer
+        Customer customer = bank.registerCustomer(
+                "MAI JORDAN",
+                "maijordan111@gmail.com"
         );
 
 
-        // Register second customer
+        // Open savings account
+        Account savings = bank.openSavingsAccount(
+                customer.getCustomerId(),
+                new BigDecimal("100000"),
+                new BigDecimal("0.06")
+        );
+
+        Account savings2 = bank.openSavingsAccount(
+                customer.getCustomerId(),
+                new BigDecimal("200000"),
+                new BigDecimal("0.08")
+        );
+
+
+        // Display account information
+        System.out.println("===== SAVINGS ACCOUNT OPENED =====\n");
+
+        System.out.println(
+                "Customer ID: " + savings.getCustomerId()
+        );
+
+        System.out.println(
+                "Account ID: " + savings.getAccountId()
+        );
+
+        System.out.println(
+                "Account Type: " + savings.getAccountType()
+        );
+
+        System.out.println(
+                "Opening Balance: " + savings.getBalance()
+        );
+
+        System.out.println(
+                "Account Status: " + savings.getStatus()
+        );
+
+
+        // Display customer account IDs
+        System.out.println(
+                "\nCustomer Account IDs: " +
+                        customer.getAccountIds()
+        );
+
+
+        // Display monthly interest
+        System.out.println(
+                "Monthly Interest: " +
+                        savings.calculateMonthlyInterest()
+        );
+
+
+
+        // Register another customer
         Customer customer2 = bank.registerCustomer(
-                "Mary Jane",
-                "mary@gmail.com"
+                "Bong Shalom",
+                "bongshalom237@gmail.com"
+        );
+        // Open savings account
+        Account savings3 = bank.openSavingsAccount(
+                customer2.getCustomerId(),
+                new BigDecimal("500000"),
+                new BigDecimal("0.02")
+        );
+
+        Account savings4 = bank.openSavingsAccount(
+                customer2.getCustomerId(),
+                new BigDecimal("20000"),
+                new BigDecimal("0.08")
         );
 
 
-        // Register third customer
-        Customer customer3 = bank.registerCustomer(
-                "Peter Johnson",
-                "peter@gmail.com"
-        );
-
-
-        // Display customer information
-        System.out.println("===== REGISTERED CUSTOMERS =====\n");
+        // Display account information
+        System.out.println("===== SAVINGS ACCOUNT OPENED =====\n");
 
         System.out.println(
-                "Customer ID: " + customer1.getCustomerId()
-        );
-
-        System.out.println(
-                "Name: " + customer1.getFullName()
-        );
-
-        System.out.println(
-                "Email: " + customer1.getEmail()
-        );
-
-        System.out.println("\n-------------------------\n");
-
-
-        System.out.println(
-                "Customer ID: " + customer2.getCustomerId()
+                "Customer ID: " + savings3.getCustomerId()
         );
 
         System.out.println(
-                "Name: " + customer2.getFullName()
+                "Account ID: " + savings3.getAccountId()
         );
 
         System.out.println(
-                "Email: " + customer2.getEmail()
-        );
-
-        System.out.println("\n-------------------------\n");
-
-
-        System.out.println(
-                "Customer ID: " + customer3.getCustomerId()
+                "Account Type: " + savings3.getAccountType()
         );
 
         System.out.println(
-                "Name: " + customer3.getFullName()
+                "Opening Balance: " + savings3.getBalance()
         );
 
         System.out.println(
-                "Email: " + customer3.getEmail()
+                "Account Status: " + savings3.getStatus()
+        );
+
+
+        // Display customer account IDs
+        System.out.println(
+                "\nCustomer Account IDs: " +
+                        customer2.getAccountIds()
+        );
+
+
+        // Display monthly interest
+        System.out.println(
+                "Monthly Interest: " +
+                        savings3.calculateMonthlyInterest()
         );
 
     }
